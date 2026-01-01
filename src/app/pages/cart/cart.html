@@ -1,0 +1,25 @@
+<h2>Your Cart</h2>
+
+<a routerLink="/">⬅ Back to Home</a>
+<br><br>
+
+@if (cartItems.length === 0) {
+  <p>Your cart is empty.</p>
+}
+
+@for (item of cartItems; track $index; let i = $index) {
+  <p><b>{{item.place}}</b></p>
+  <p>Food: {{item.food}}</p>
+  <p>Sports: {{item.sports}}</p>
+  <p>Hotel: {{item.hotel}}</p>
+  <p>Flight: {{item.flight}}</p>
+  <p>Cost: {{item.cost}}</p>
+
+  <button (click)="removeItem(i)">Remove</button>
+  <hr>
+}
+
+@if (cartItems.length > 0) {
+  <h3>Total Price: {{ totalCost }}</h3>
+  <button (click)="clearCart()">Clear All</button>
+}

@@ -1,0 +1,31 @@
+<h2>Compare Packages</h2>
+
+@if (packages.length < 2) {
+  <p>You must select 2 packages to compare.</p>
+  <button (click)="backToHome()">Back</button>
+}
+
+@for (p of packages; track $index) {
+  <div>
+    <p><b>{{p.place}}</b></p>
+    <p>Food: {{p.food}}</p>
+    <p>Sports: {{p.sports}}</p>
+    <p>Hotel: {{p.hotel}}</p>
+    <p>Flight: {{p.flight}}</p>
+    <p>Total Cost: {{p.cost}}</p>
+    <hr>
+  </div>
+}
+
+@if (packages.length == 2) {
+  <h3>Which is Cheaper?</h3>
+  <p>
+    @if(packages[0].cost < packages[1].cost) {
+      {{ packages[0].place }} is cheaper!
+    } @else {
+      {{ packages[1].place }} is cheaper!
+    }
+  </p>
+}
+
+<button (click)="backToHome()">Back to Home</button>

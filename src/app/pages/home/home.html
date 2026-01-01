@@ -1,0 +1,44 @@
+<h3>Select Destination</h3>
+
+<a routerLink="/cart">Go to Cart</a>
+<br><br>
+
+<label for="countrySelect">Select Country:</label>
+
+<select id="countrySelect" [(ngModel)]="selectedCountry" (change)="loadPackages()">
+  <option value="">Select a Country</option>
+
+  @for (c of countries; track c) {
+    <option [value]="c">{{c}}</option>
+  }
+</select>
+
+<br><br>
+
+@if (displayedItineraries.length == 0) {
+  <p>No packages available. Please select a country.</p>
+}
+
+@for (item of displayedItineraries; track item) {
+  <div>
+    <p><b>{{item.place}}</b></p>
+    <p>Food: {{item.food}}</p>
+    <p>Sports: {{item.sports}}</p>
+    <p>Hotel: {{item.hotel}}</p>
+    <p>Flight: {{item.flight}}</p>
+    <p>Total Cost: {{item.cost}}</p>
+
+    <button (click)="addToCart(item)">Add to Cart</button>
+
+    <label>
+      <input type="checkbox" [(ngModel)]="item.selected">
+      Compare
+    </label>
+
+    <hr>
+  </div>
+}
+
+@if (displayedItineraries.length > 0) {
+  <button (click)="compareSelected()">Compare Selected Packages</button>
+}
